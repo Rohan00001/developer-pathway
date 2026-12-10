@@ -1,26 +1,280 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   THE DEVELOPER — CELESTIAL MANUSCRIPT
+   Global Design System
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --background: #111218;
+  --background-secondary: #191a22;
+  --background-tertiary: #22232d;
+
+  /* Text */
+  --foreground: #f1ebdd;
+  --foreground-muted: #b8b0a0;
+  --foreground-subtle: #817d77;
+
+  /* Divine palette */
+  --gold: #c6a15b;
+  --gold-light: #e5c985;
+  --gold-dark: #806337;
+
+  --celestial-blue: #7898c5;
+  --celestial-blue-light: #a9c5e8;
+
+  --silver: #c5c8d0;
+  --parchment: #d9ccaf;
+
+  /* Borders and effects */
+  --border: rgba(198, 161, 91, 0.25);
+  --border-strong: rgba(198, 161, 91, 0.5);
+
+  --gold-glow: rgba(198, 161, 91, 0.15);
+  --blue-glow: rgba(120, 152, 197, 0.15);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+
+  --color-celestial-blue: var(--celestial-blue);
+  --color-celestial-blue-light: var(--celestial-blue-light);
+
+  --color-silver: var(--silver);
+  --color-parchment: var(--parchment);
+
+  --color-border: var(--border);
+
+  --font-sans: var(--font-cormorant);
+  --font-display: var(--font-cinzel);
+  --font-mono: var(--font-dm-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   BASE STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(120, 152, 197, 0.07),
+      transparent 45%
+    ),
+    var(--background);
+
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cormorant), Georgia, serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+p {
+  line-height: 1.8;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+  color: #111218;
+  background: var(--gold-light);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* =========================================
+   REUSABLE VISUAL EFFECTS
+========================================= */
+
+.gold-text {
+  color: var(--gold-light);
+  text-shadow: 0 0 20px var(--gold-glow);
+}
+
+.celestial-text {
+  color: var(--celestial-blue-light);
+  text-shadow: 0 0 20px var(--blue-glow);
+}
+
+.gold-border {
+  border: 1px solid var(--border);
+}
+
+.gold-divider {
+  height: 1px;
+  width: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-dark),
+    var(--gold-light),
+    var(--gold-dark),
+    transparent
+  );
+}
+
+.mystical-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(34, 35, 45, 0.95),
+    rgba(17, 18, 24, 0.98)
+  );
+
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.gold-glow {
+  box-shadow:
+    0 0 20px rgba(198, 161, 91, 0.08),
+    0 0 50px rgba(198, 161, 91, 0.04);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes gentle-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes golden-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(198, 161, 91, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(198, 161, 91, 0.25);
+  }
+}
+
+.animate-gentle-glow {
+  animation: gentle-glow 4s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-golden-pulse {
+  animation: golden-pulse 3s ease-in-out infinite;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
